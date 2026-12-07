@@ -13,7 +13,7 @@ jobs:
 
     steps:
       - name: "checkout repo"
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           fetch-depth: '0'
           ref: ${{ github.head_ref }}
@@ -21,10 +21,15 @@ jobs:
       - name: "gradle validation"
         uses: gradle/wrapper-validation-action@v1
 
-      - uses: actions/setup-java@v3
+      - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '21'
+
+      - name: "docker diagnostics"
+        run: |
+          docker version
+          docker info
 
       - name: 'unit tests'
         run: ./gradlew build
