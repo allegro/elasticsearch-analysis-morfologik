@@ -26,6 +26,11 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
+      - name: "docker diagnostics"
+        run: |
+          docker version
+          docker info
+
       - name: 'unit tests'
         run: ./gradlew build
 
