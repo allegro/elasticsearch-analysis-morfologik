@@ -9,7 +9,7 @@ buildscript {
                 'log4j'         : '2.20.0',
                 'spock'         : '2.3-groovy-3.0',
                 'groovy'        : '3.0.21',
-                'testcontainers': '1.19.7'
+                'testcontainers': '2.0.5'
         ]
     }
 }
